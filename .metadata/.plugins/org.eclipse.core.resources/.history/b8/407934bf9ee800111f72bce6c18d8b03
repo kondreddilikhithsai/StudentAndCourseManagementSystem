@@ -1,0 +1,9 @@
+spring.application.name=1-microservice-ConfigServer
+server.port= 8889
+# Corrected Eureka registration URL
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+
+# Config Server repository location (Git or native local path)
+spring.cloud.config.server.git.uri=https://github.com/kondreddilikhithsai/1-microservice-ConfigServer
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true

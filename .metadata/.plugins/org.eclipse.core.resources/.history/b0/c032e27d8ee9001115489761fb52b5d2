@@ -1,0 +1,13 @@
+package com.example.dto;
+
+import com.example.openfiegn.CourseFeignClient;
+
+public class CourseFallBack implements CourseFeignClient {
+
+	@Override
+	public CourseDto getCourseById(Long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

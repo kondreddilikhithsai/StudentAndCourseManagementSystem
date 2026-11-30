@@ -1,0 +1,29 @@
+package com.example.service.impl;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+import com.example.dto.StudentDto;
+import com.example.openfiegn.StudentFeignClient;
+
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+
+@Service
+public class StudentServiceClient {
+
+	@Autowired
+	private StudentFeignClient studentFeignClient;
+
+	@CircuitBreaker(name = "studentService", fallbackMethod = "studentFallback")
+	public StudentDto getStudent(Long studentId) {
+
+		return studentFeignClient.getStudentById(studentId);
+	}
+
+	public StudentDto studentFallback(Long studentId, Throwable ex) {
+
+		throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Student Service is currently unavailable");
+	}
+}

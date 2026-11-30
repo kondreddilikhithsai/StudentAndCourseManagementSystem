@@ -1,0 +1,10 @@
+1795178168111	Rename package 'com.maibu.controller'
+1795178176633	Rename package 'com.maibu.dto'
+1795178183785	Rename package 'com.maibu.entity'
+1795178194123	Rename package 'com.maibu.exception'
+1795178205733	Rename package 'com.maibu.repo'
+1795178219966	Rename package 'com.maibu.service'
+1795178232413	Rename package 'com.maibu.serviceImpl'
+1795235227778	Move compilation unit
+1795235230283	Delete element
+1795235233051	Delete element

@@ -1,0 +1,26 @@
+package com.example;
+
+import org.springframework.cloud.gateway.route.RouteLocator;
+import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class SpringCloudGatewayRouting {
+	@Bean
+	public RouteLocator customRouteLocatro(RouteLocatorBuilder builder)
+	{
+		return builder.routes()
+				.route("Course Application",route->route
+						.path("/api/hello/**")
+						.uri("lb://1-microservice-Course-Application"))
+				.route("Enrollment Application",route->route
+						.path("/api/hi/**")
+						.uri("lb://1-microservice-Enrollment-Application"))
+				.route("Student Applicaiton",route->route
+						.path("")
+						.uri("lb://1-microservice-Student-Application"))
+				.build();
+	}
+
+}

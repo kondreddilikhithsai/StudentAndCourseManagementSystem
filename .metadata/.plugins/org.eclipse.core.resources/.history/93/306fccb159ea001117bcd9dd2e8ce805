@@ -1,0 +1,16 @@
+spring.application.name=1-APIGateway
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+# Route 1: Student Service
+spring.cloud.gateway.routes[0].id=student-route
+spring.cloud.gateway.routes[0].uri=lb://Microservices-Student-Application
+spring.cloud.gateway.routes[0].predicates[0]=Path=/api/students,/api/students/**
+ 
+# Route 2: Course Service
+spring.cloud.gateway.routes[1].id=course-route
+spring.cloud.gateway.routes[1].uri=lb://Microservices-Courses-Application
+spring.cloud.gateway.routes[1].predicates[0]=Path=/api/courses,/api/courses/**
+ 
+# Route 3: Enrollment Service
+spring.cloud.gateway.routes[2].id=enrollment-route
+spring.cloud.gateway.routes[2].uri=lb://Microservices-Enrollment-Application
+spring.cloud.gateway.routes[2].predicates[0]=Path=/api/enrollments,/api/enrollments/**
